@@ -493,7 +493,26 @@ abstract class Minify
         return $content;
     }
 
-    /**
+	/**
+	 * Check if the path is a regular file and can be copied.
+	 *
+	 * @param string $path
+	 *
+	 * @return bool
+	 */
+	protected function canCopyFile($path, &$parsed)
+	{
+		if (strlen($path) > PHP_MAXPATHLEN) {
+			return false;
+		}
+
+		$parsed = parse_url($path);
+
+		return !isset($parsed['host']) && @is_file($parsed['path']) && is_readable($parsed['path']);
+	}
+
+
+	/**
      * Check if the path is a regular file and can be read.
      *
      * @param string $path
